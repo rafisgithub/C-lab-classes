@@ -44,6 +44,7 @@ void Adding(){
     double a, b,result=0;
     printf("Enter two number:\n");
     scanf("%d%d", &a, &b);
+
     result = a + b;
     printf("sum is %d", result);
 }
