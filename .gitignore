@@ -1,0 +1,16 @@
+# Compiled C/C++ outputs
+*.exe
+*.out
+*.o
+*.obj
+*.pdb
+
+# Editors and temporary files
+.vscode/
+*.code-workspace
+*.suo
+*.sln
+*.vcxproj
+*.filters
+*.user
+tempCodeRunnerFile*
