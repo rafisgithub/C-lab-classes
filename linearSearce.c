@@ -1,22 +1,14 @@
-#include<stdio.h>
-int main(){
-	int arr[100],i,item,n;
-	printf("Enter number of elements:\n");
-	scanf("%d",&n);
-	printf("Enter %d emelemts:\n",n);
-	for(i=0;i<n;i++){
-		scanf("%d",&arr[i]);
-	}
-	printf("Input Searching item..\n");
-	scanf("%d",&item);
-	for(i=0;i<n;i++){
-		if(arr[i]==item){
-			printf("Item found location at =%d",i+1);
-			break;
-		}
-	}
-	if(i==n){
-		printf("item not found\n");
-	}
-	
+#include <stdio.h>
+
+int main(void) {
+    int values[100], n, target;
+    printf("Number of elements (1-100): ");
+    if (scanf("%d", &n) != 1 || n < 1 || n > 100) { fprintf(stderr, "Invalid size.\n"); return 1; }
+    puts("Enter the values:");
+    for (int i = 0; i < n; ++i) if (scanf("%d", &values[i]) != 1) { fprintf(stderr, "Invalid integer.\n"); return 1; }
+    printf("Value to find: ");
+    if (scanf("%d", &target) != 1) return 1;
+    for (int i = 0; i < n; ++i) if (values[i] == target) { printf("Found at position %d.\n", i + 1); return 0; }
+    puts("Not found.");
+    return 0;
 }

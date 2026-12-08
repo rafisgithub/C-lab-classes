@@ -1,20 +1,12 @@
-#include<stdio.h>
-int calculate(int n){
-	int rem;
-	int sum=0;
-	while(n!=0){
-		rem=n%10;
-	    sum=sum+rem;
-	    n=n/10;
-	}
-	return sum;
-	
-}
-int main(){
-	int n;
-	printf("Enter any positive number:\n");
-	scanf("%d",&n);
-	int sumofitsDigits=calculate(n);
-	printf("Sum of its digits= %d",sumofitsDigits);
-	return 0;
+#include <stdio.h>
+
+int main(void) {
+    int number;
+    printf("Enter an integer: ");
+    if (scanf("%d", &number) != 1) { fprintf(stderr, "Invalid integer.\n"); return 1; }
+    long long value = number < 0 ? -(long long)number : number;
+    int sum = 0;
+    do { sum += (int)(value % 10); value /= 10; } while (value != 0);
+    printf("Sum of digits: %d\n", sum);
+    return 0;
 }

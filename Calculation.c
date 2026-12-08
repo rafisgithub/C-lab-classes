@@ -1,80 +1,27 @@
-#include<stdio.h>
-#include<math.h>
-int main(){
-    menu();
+#include <stdio.h>
+
+int main(void) {
+    double left, right;
+    int choice;
+
+    puts("Choose: 1) add  2) subtract  3) multiply  4) divide  5) percentage increase");
+    if (scanf("%d", &choice) != 1 || choice < 1 || choice > 5) {
+        fprintf(stderr, "Invalid choice.\n");
+        return 1;
+    }
+    printf("Enter two numbers: ");
+    if (scanf("%lf %lf", &left, &right) != 2) {
+        fprintf(stderr, "Invalid numbers.\n");
+        return 1;
+    }
+    switch (choice) {
+    case 1: printf("Result: %.6g\n", left + right); break;
+    case 2: printf("Result: %.6g\n", left - right); break;
+    case 3: printf("Result: %.6g\n", left * right); break;
+    case 4:
+        if (right == 0.0) { fprintf(stderr, "Cannot divide by zero.\n"); return 1; }
+        printf("Result: %.6g\n", left / right); break;
+    case 5: printf("After increasing %.6g by %.6g%%: %.6g\n", left, right, left + left * right / 100.0); break;
+    }
     return 0;
 }
-void menu();
-int i;
-printf("Enter:\n");
-printf("1.For adding two number.\n");
-printf("2.For substract two number.\n");
-printf("3.For multiplicaton two number.\n");
-printf("4.For division two number.\n");
-printf("5.For percentage two number.\n");
-scanf("%d", i);
-if(i==1){
-    Adding();
-}
-else if(i==2){
-    Subtract();
-}
-else if(i==3){
-    Multiple();
-}
-else if(i==4){
-    Division();
-}
-else if(i==5){
-    Percentage)();
-}
- int n;
-
-    printf("\n1. Return to Menu: \n");
-    printf("2. Exit. \n");
-    scanf("%d", &n);
-
-    if(n==1){
-        menu();
-    }else{
-        return 0;
-    }
-
-void Adding(){
-    double a, b,result=0;
-    printf("Enter two number:\n");
-    scanf("%d%d", &a, &b);
-
-    result = a + b;
-    printf("sum is %d", result);
-}
-void Subtract(){
-    double a, b,result;
-    printf("Enter two number:\n");
-    scanf("%d%d", &a, &b);
-    result = a - b;
-    printf("%d", result);
-}
-void Multiple(){
-    double a, b,result;
-    printf("Enter two number:\n");
-    scanf("%d%d", &a, &b);
-    result = a *b;
-    printf("%d", result);
-}
-void Division(){
-    double a, b,result;
-    printf("Enter two number:\n");
-    scanf("%d%d", &a, &b);
-    result = a/ b;
-    printf("%d", result);
-}
-void Percentage(){
-    double a, b,result;
-    printf("Enter two number:\n");
-    scanf("%d%d", &a, &b);
-    result = a+a*b/100;
-    printf("%d", result);
-}
-
-

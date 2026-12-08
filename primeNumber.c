@@ -1,21 +1,11 @@
-#include<stdio.h>
-int main(){
+#include <stdio.h>
+
+int main(void) {
     int n;
-    int i;
-    int flag = 0;
-    scanf("%d",&n);
-    if(n==0 | n==1){
-        flag = 1;
-    }
-    for(i=2;i<n/2;i++){
-        if(n%i==0){
-            flag++;
-        }
-    }
-    if(flag==0){
-        printf("%d is a prime number",n);
-    }else{
-        printf("%d is not a prime number",n);
-    }
+    printf("Enter an integer: ");
+    if (scanf("%d", &n) != 1) { fprintf(stderr, "Invalid integer.\n"); return 1; }
+    int prime = n > 1;
+    for (int divisor = 2; prime && divisor <= n / divisor; ++divisor) if (n % divisor == 0) prime = 0;
+    printf("%d is %sprime.\n", n, prime ? "" : "not ");
     return 0;
 }

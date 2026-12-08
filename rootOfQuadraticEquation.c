@@ -1,26 +1,17 @@
-#include<stdio.h>
-#include<math.h>
-int main(){
-	float a,b,c,discriminant,x1,x2,realPart,imaginaryPart;
-	printf("Enter the coefficient of a,b and c:\n");
-	scanf("%f %f %f",&a,&b,&c);
-	discriminant=(b*b)-(4*a*c);
-	if(discriminant>0){
-		printf("Roots are real and different\n");
-		x1=(-b+sqrt(discriminant))/(2*a);
-		x2=(-b-sqrt(discriminant))/(2*a);
-		printf("x1=%.2f and x2=%.2f",x1,x2);
-	}else if(discriminant==0){
-		printf("Roots are real and same.\n");
-		x1=x2-b/(2*a);
-		printf("x1 and x2=%.2f",x1);
-	}else{
-		realPart=-b/(2*a);
-		imaginaryPart=sqrt(-discriminant)/(2*a);
-		printf("x1=%.2f+%.2fi\n",realPart,imaginaryPart);
-		printf("x2=%.2f-%.2fi\n",realPart,imaginaryPart);
-	
-		
-	}
-	return 0;
+#include <math.h>
+#include <stdio.h>
+
+int main(void) {
+    double a, b, c;
+    printf("Enter coefficients a, b, c: ");
+    if (scanf("%lf %lf %lf", &a, &b, &c) != 3 || a == 0.0) { fprintf(stderr, "Expected three numbers with a non-zero.\n"); return 1; }
+    double discriminant = b * b - 4.0 * a * c;
+    if (discriminant > 0.0) {
+        printf("Two real roots: %.2f and %.2f\n", (-b + sqrt(discriminant)) / (2.0 * a), (-b - sqrt(discriminant)) / (2.0 * a));
+    } else if (discriminant == 0.0) {
+        printf("One repeated real root: %.2f\n", -b / (2.0 * a));
+    } else {
+        printf("Complex roots: %.2f + %.2fi and %.2f - %.2fi\n", -b / (2.0 * a), sqrt(-discriminant) / (2.0 * a), -b / (2.0 * a), sqrt(-discriminant) / (2.0 * a));
+    }
+    return 0;
 }

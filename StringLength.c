@@ -1,9 +1,11 @@
-//Write a c program to print the length of string.
-#include<stdio.h>
-#include<string.h>
-int main(){
-    char ar[10000];
-    gets(ar);
-    int len = strlen(ar);
-    printf("%d",len);
+#include <stdio.h>
+#include <string.h>
+
+int main(void) {
+    char text[1000];
+    printf("Enter a line: ");
+    if (!fgets(text, sizeof text, stdin)) return 1;
+    text[strcspn(text, "\n")] = '\0';
+    printf("Length: %zu\n", strlen(text));
+    return 0;
 }

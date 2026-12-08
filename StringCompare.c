@@ -1,12 +1,14 @@
 #include <stdio.h>
 #include <string.h>
-#include <stdlib.h>
-int main()
-{
-    char s1[] = "abc", s2[] = "abc", s3[] = "abd", s4[] = "abde";
-    printf("output=%d\n", strcmp(s1, s2));
-    printf("Output=%d\n", strcmp(s3, s1));
-    printf("output=%d\n", strcmp(s1, s3));
-    printf("output=%d\n", strcmp(s4, s3));
+
+int main(void) {
+    char first[200], second[200];
+    printf("Enter the first line: ");
+    if (!fgets(first, sizeof first, stdin)) return 1;
+    printf("Enter the second line: ");
+    if (!fgets(second, sizeof second, stdin)) return 1;
+    first[strcspn(first, "\n")] = '\0';
+    second[strcspn(second, "\n")] = '\0';
+    puts(strcmp(first, second) == 0 ? "Identical." : "Not identical.");
     return 0;
 }

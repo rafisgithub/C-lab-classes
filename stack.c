@@ -1,45 +1,16 @@
-#include<stdio.h>
-#define capacity 3
-int stack[capacity];
-int top=-1;
-void push(int x){
-	if(top<capacity-1){
-	  top=top+1;
-	  stack[top]=x;
-	  printf("%d Added successfully.\n",x);
-	}else{
-		printf("Exception!No space.\n");
-	}
-	
-}
-int pop(){
-	if(top>=0){
-		int val=stack[top];
-		top=top-1;
-		return val;
-	}
-		printf("Exception from Pop!Empty Stack\n");
-		return -1;
-	
-}
-int peek(){
-	if(top>=0){
-		return stack[top];
-	}else{
-		printf("Exception from peek.\n");
-		return -1;
-		
-	}
+#include <stdio.h>
 
-}
-int main(){
-	printf("Implementing Stack in C.\n");
-	peek();
-	push(10);
-	push(20);
-	push(30);
-	printf("Pop item:%d\n",pop());
-	push(40);
-	printf("Top of Stack %d",peek());
-	return 0;
+#define CAPACITY 3
+static int items[CAPACITY], top = -1;
+static int push(int value) { if (top + 1 == CAPACITY) return 0; items[++top] = value; return 1; }
+static int pop(int *value) { if (top < 0) return 0; *value = items[top--]; return 1; }
+static int peek(int *value) { if (top < 0) return 0; *value = items[top]; return 1; }
+
+int main(void) {
+    push(10); push(20); push(30);
+    if (!push(40)) puts("Stack is full.");
+    int value;
+    if (pop(&value)) printf("Popped: %d\n", value);
+    if (peek(&value)) printf("Top: %d\n", value); else puts("Stack is empty.");
+    return 0;
 }

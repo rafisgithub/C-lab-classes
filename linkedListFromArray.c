@@ -1,47 +1,21 @@
-#include<stdio.h>
-#include<stdlib.h>
-struct Node *createLinkedList(int arr[],int size);
-int searceLinkedlist(struct Node *head, int value);
-struct Node{
-	int data;
-	struct Node *next;
-};
-int main(){
-	int a[]={15,30,45,60,80};
-	struct Node *head=NULL;
-	head=createLinkedList(a,5);
-	
-	struct Node *current=head;
-	printf("Index:%d",searceLinkedlist(head,45));
-	return 0;
-}
-int searceLinkedlist(struct Node *head, int value){
-	int index=1;
-	while(head!=NULL){
-		if(head->data==value){
-			return index;
-		}
-		index++;
-		head=head->next;
-	}
-	return -1;
-}
+#include <stdio.h>
+#include <stdlib.h>
 
+typedef struct Node { int data; struct Node *next; } Node;
 
-struct Node *createLinkedList(int arr[],int size){
-		struct Node *head=NULL,*temp=NULL,*current=NULL;
-		int i;
-		for(i=0;i<size;i++){
-			temp=(struct Node *)malloc(sizeof(struct Node));
-			temp->data=arr[i];
-			temp->next=NULL;
-			if(head==NULL){
-				head=temp;
-				current=temp;
-			}else{
-				current->next=temp;
-				current=current->next;
-			}
-		}
-		return head;
-	}
+static void free_list(Node *head) { while (head) { Node *next = head->next; free(head); head = next; } }
+static int find_index(const Node *head, int value) { int index = 0; for (; head; head = head->next, ++index) if (head->data == value) return index; return -1; }
+
+int main(void) {
+    int values[] = {15, 30, 45, 60, 80};
+    Node *head = NULL, **tail = &head;
+    for (size_t i = 0; i < sizeof values / sizeof values[0]; ++i) {
+        Node *node = malloc(sizeof *node);
+        if (!node) { perror("malloc"); free_list(head); return 1; }
+        node->data = values[i]; node->next = NULL; *tail = node; tail = &node->next;
+    }
+    int index = find_index(head, 45);
+    if (index >= 0) printf("45 found at index %d.\n", index); else puts("45 not found.");
+    free_list(head);
+    return 0;
+}

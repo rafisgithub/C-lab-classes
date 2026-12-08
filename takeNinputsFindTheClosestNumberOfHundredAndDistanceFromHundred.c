@@ -1,35 +1,17 @@
-#include<stdio.h>
-int main(){
-	int n;
-	int i;
-	int arr[300];
-	int md;
-	int mdp;
-	int v;
-	printf("Enter element numbers:\n");
-	scanf("%d",&n);
-	printf("Enter %d elements:\n",n);
-	for(i=0;i<n;i++){
-		scanf("%d",&arr[i]);
-	}
-	if(arr[0]==100){
-		md=0;
-		mdp=0;
-	}else if(arr[0]<100){
-		md=100-arr[0];
-	}else{
-		md=arr[0]-100;
-	}
-	for(i=1;i<n;i++){
-		v=100-arr[i];
-		if(v<0){
-			v=v*(-1);
-		}
-		if(v<=md){
-			md=v;
-			mdp=i;
-		}
-	}
-	printf("The closest number of hundred is %d and distance %d.",arr[mdp],md);
-	return 0;
+#include <stdio.h>
+
+int main(void) {
+    int n;
+    printf("Number of values (1-300): ");
+    if (scanf("%d", &n) != 1 || n < 1 || n > 300) { fprintf(stderr, "Invalid size.\n"); return 1; }
+    int closest, distance;
+    puts("Enter the values:");
+    for (int i = 0, value; i < n; ++i) {
+        if (scanf("%d", &value) != 1) { fprintf(stderr, "Invalid integer.\n"); return 1; }
+        long long delta = (long long)value - 100;
+        int current_distance = (int)(delta < 0 ? -delta : delta);
+        if (i == 0 || current_distance < distance) { closest = value; distance = current_distance; }
+    }
+    printf("Closest to 100: %d (distance %d).\n", closest, distance);
+    return 0;
 }

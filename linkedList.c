@@ -1,26 +1,16 @@
-#include<stdio.h>
-#include<stdlib.h>
-struct Node{
-	int data;
-	struct Node *next;
-};
-int main(){
-	struct Node *a = NULL;
-	struct Node *b = NULL;
-	struct Node *c = NULL;
-	a=(struct Node*)malloc(sizeof(struct Node));
-	b=(struct Node*)malloc(sizeof(struct Node));
-	c=(struct Node*)malloc(sizeof(struct Node));
-	a->data=10;
-	b->data=20;
-	c->data=30;
-	a->next=b;
-	b->next=c;
-	c->next=NULL;
-	//Traverse a linked list
-	while(a!=NULL){
-		printf("%d->",a->data);
-		a=a->next;
-	}
-	return 0;
+#include <stdio.h>
+#include <stdlib.h>
+
+typedef struct Node { int data; struct Node *next; } Node;
+
+int main(void) {
+    Node *head = NULL, **tail = &head;
+    for (int value = 10; value <= 30; value += 10) {
+        Node *node = malloc(sizeof *node);
+        if (!node) { perror("malloc"); while (head) { Node *next = head->next; free(head); head = next; } return 1; }
+        node->data = value; node->next = NULL; *tail = node; tail = &node->next;
+    }
+    for (Node *node = head; node; node = node->next) printf("%d%s", node->data, node->next ? " -> " : " -> NULL\n");
+    while (head) { Node *next = head->next; free(head); head = next; }
+    return 0;
 }

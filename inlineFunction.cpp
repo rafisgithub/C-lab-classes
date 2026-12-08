@@ -1,15 +1,10 @@
-#include<stdio.h>
-inline int checkEvenOrOdd(int x){
-	return x%2;
-}
-int main(){
-	int n;
-	printf("Enter any number:\n");
-	scanf("%d",&n);
-	if(checkEvenOrOdd(n)==0){
-		printf("Even.\n");
-	}else{
-		printf("Odd.\n");
-	}
-	return 0;
+#include <iostream>
+
+inline bool isEven(int value) { return value % 2 == 0; }
+
+int main() {
+    int value;
+    std::cout << "Enter an integer: ";
+    if (!(std::cin >> value)) { std::cerr << "Invalid integer.\n"; return 1; }
+    std::cout << (isEven(value) ? "Even.\n" : "Odd.\n");
 }

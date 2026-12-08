@@ -1,41 +1,17 @@
-//Check Leap year if not then calculate the nearest leap year.
-#include<stdio.h>
-int leapYear1(int year){
-	int x;
-	if(year%400==0 || (year%100!=0 && year%4==0)){
-		return year;
-	}else{
-		x=year-1;
-		leapYear1(x);
-	}
-}
-int leapYear2(int year){
-	int x;
-	if(year%400==0 || (year%100!=0 && year%4==0)){
-		return year;
-	}else{
-		x=year+1;
-		leapYear2(x);
-	}
-}
-int main(){
-	int year,q,w,dis1,dis2;
-	printf("Enter any year to check:\n");
-	scanf("%d",&year);
-	if(year%400==0 || (year%100!=0 && year%4==0)){
-		printf("%d is a leap year.\n",year);
-	}else{
-		q=leapYear1(year);
-		w=leapYear2(year);
-		dis1=year-q;
-		dis2=w-year;
-		if(dis1<dis2){
-			printf("%d is not a leap year.\n",year);
-			printf("The nearest leap year is %d",q);
-		}else{
-			printf("%d is not a leap year.\n",year);
-			printf("The nearest leap year is %d",w);
-		}
-	}
-	return 0;
+#include <stdio.h>
+
+static int is_leap(int year) { return year % 400 == 0 || (year % 4 == 0 && year % 100 != 0); }
+
+int main(void) {
+    int year;
+    printf("Enter a year (1 or later): ");
+    if (scanf("%d", &year) != 1 || year < 1 || year > 999999) { fprintf(stderr, "Invalid year.\n"); return 1; }
+    if (is_leap(year)) { printf("%d is a leap year.\n", year); return 0; }
+    int before = year - 1, after = year + 1;
+    while (before >= 1 && !is_leap(before)) --before;
+    while (!is_leap(after)) ++after;
+    int down = before >= 1 ? year - before : after - year;
+    int up = after - year;
+    printf("%d is not a leap year. Nearest: %d\n", year, down < up ? before : after);
+    return 0;
 }

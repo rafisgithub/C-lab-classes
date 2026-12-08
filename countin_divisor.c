@@ -1,25 +1,18 @@
-#include<stdio.h>
-int countDivisor(int n);
-int main(){
-    printf("Enter a number : ");
-    int n;
-    scanf("%d",&n);
+#include <stdio.h>
 
-  int TotalCont = countDivisor(n);
-
-  printf("%d has %d factor",n,TotalCont);
-
-
-    return 0;
+int countDivisor(int n) {
+    if (n <= 0) return 0;
+    int count = 0;
+    for (int divisor = 1; divisor <= n / divisor; ++divisor) {
+        if (n % divisor == 0) count += divisor == n / divisor ? 1 : 2;
+    }
+    return count;
 }
 
-int countDivisor(int n){
-   int counter = 0;
-    for(int i=1;i<=n;i++){
-        if(n%i==0){
-            counter++;
-        }
-    }
-
-    return counter;
+int main(void) {
+    int n;
+    printf("Enter a positive integer: ");
+    if (scanf("%d", &n) != 1 || n <= 0) { fprintf(stderr, "Invalid input.\n"); return 1; }
+    printf("%d has %d positive divisors.\n", n, countDivisor(n));
+    return 0;
 }

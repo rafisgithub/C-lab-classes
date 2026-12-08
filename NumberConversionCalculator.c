@@ -1,230 +1,43 @@
+#include <ctype.h>
+#include <errno.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
 
-#include<stdio.h>
-int main(){
+static int read_value(const char *prompt, int base, unsigned long long *value) {
+    char text[128], *end;
+    printf("%s", prompt);
+    if (!fgets(text, sizeof text, stdin)) return 0;
+    errno = 0;
+    *value = strtoull(text, &end, base);
+    while (isspace((unsigned char)*end)) ++end;
+    return end != text && *end == '\0' && errno != ERANGE;
+}
 
-    menu();
+static void print_base(unsigned long long value, unsigned base) {
+    char digits[] = "0123456789ABCDEF", buffer[65];
+    size_t n = 0;
+    do { buffer[n++] = digits[value % base]; value /= base; } while (value);
+    while (n) putchar(buffer[--n]);
+    putchar('\n');
+}
 
+int main(void) {
+    static const char *names[] = {"decimal", "binary", "octal", "hexadecimal"};
+    static const unsigned bases[] = {10, 2, 8, 16};
+    int from, to;
+    unsigned long long value;
+    puts("Number base converter (non-negative integers)");
+    for (int i = 0; i < 4; ++i) printf("%d) %s\n", i + 1, names[i]);
+    printf("Choose input and output bases (two numbers, 1-4): ");
+    if (scanf("%d %d", &from, &to) != 2 || from < 1 || from > 4 || to < 1 || to > 4) {
+        fprintf(stderr, "Invalid base selection.\n"); return 1;
+    }
+    int ch; while ((ch = getchar()) != '\n' && ch != EOF) {}
+    if (!read_value("Enter the number: ", (int)bases[from - 1], &value)) {
+        fprintf(stderr, "Invalid or out-of-range number.\n"); return 1;
+    }
+    printf("Result in %s: ", names[to - 1]);
+    print_base(value, bases[to - 1]);
     return 0;
-}
-
-void menu(){
-
-    int i;
-
-    printf("Enter:\n");
-    printf("1 for Decimal to Binary\n");
-    printf("2 for Decimal to Octal\n");
-    printf("3 for Decimal to Hexadecimal\n");
-    printf("4 for Binary to Decimal\n");
-    printf("5 for Binary to Octal\n");
-    printf("6 for Binary to Hexadecimal\n");
-    printf("7 for Octal to Decimal\n");
-    printf("8 for Octal to Binary\n");
-    printf("9 for Octal to Hexadecimal\n");
-    printf("10 for Hexadecimal to Decimal\n");
-    printf("11 for Hexadecimal to Binary\n");
-    printf("12 for Hexadecimal to Octal\n");
-    scanf("%d", &i);
-
-    if(i==1){
-        Decimal_Binary();
-    }else if(i==2){
-        Decimal_Octal();
-    }else if(i==3){
-        Decimal_Hexadecimal();
-    }else if(i==4){
-        Binary_Decimal();
-    }else if(i==5){
-        Binary_Octal();
-    }else if(i==6){
-        Binary_Hexadecimal();
-    }else if(i==7){
-        Octal_Decimal();
-    }else if(i==8){
-        Octal_Binary();
-    }else if(i==9){
-        Octal_Hexadecimal();
-    }else if(i==10){
-        Hexadecimal_Decimal();
-    }else if(i==11){
-        Hexadecimal_Binary();
-    }else if(i==12){
-        Hexadecimal_Octal();
-    }
-
-    int n;
-
-    printf("\n1. Return to Menu: \n");
-    printf("2. Exit. \n");
-    scanf("%d", &n);
-
-    if(n==1){
-        menu();
-    }else{
-        return 0;
-    }
-}
-
-void Decimal_Binary(){
-    int decimal, reminder, binary = 0, i = 1;
-
-    printf("Enter a Decimal number: ");
-    scanf("%d", &decimal);
-    while(decimal != 0){
-        reminder = decimal % 2;
-        decimal = decimal /2;
-        binary = binary + (reminder * i);
-        i = i * 10;
-    }
-
-    printf("Binary= %d\n\n",binary);
-
-}
-
-void Decimal_Octal(){ 
-
-    int  decimal;
-
-    printf("Enter a Decimal number: ");
-    scanf("%d", &decimal);
-
-    printf("Octal= %O\n\n",decimal);
-}
-void Decimal_Hexadecimal(){ 
-
-    int decimal;
-
-    printf("Enter a Decimal number: ");
-    scanf("%d", &decimal);
-
-    printf("Hexadecimal= %X\n\n",decimal);
-}
-
-void Binary_Decimal(){ 
-    int binary, reminder, decimal = 0, i = 1;
-
-    printf("Enter a Binary number: ");
-    scanf("%d", &binary);
-    while(binary != 0){
-        reminder = binary % 10;
-        binary = binary / 10;
-        decimal = decimal + (reminder * i);
-        i = i * 2;
-    }
-
-    printf("Decimal= %d\n\n",decimal);
-}
-
-void Binary_Octal(){ 
-
-    int  binary, reminder, decimal = 0, i = 1;
-
-    printf("Enter a Binary number: ");
-    scanf("%d", &binary);
-    while(binary != 0){
-        reminder = binary % 10;
-        binary = binary / 10;
-        decimal = decimal + (reminder * i);
-        i = i * 2;
-    }
-
-    printf("Octal= %O\n\n", decimal);
-}
-void Binary_Hexadecimal(){ 
-
-    int binary, reminder, decimal = 0, i = 1;
-
-    printf("Enter a Binary number: ");
-    scanf("%d", &binary);
-    while(binary != 0){
-        reminder = binary % 10;
-        binary = binary / 10;
-        decimal = decimal + (reminder * i);
-        i = i * 2;
-    }
-
-    printf("Hexadecimal= %X\n\n", decimal);
-
-}
-void Octal_Decimal(){ //7
-
-    int octal;
-
-    printf("Enter a Octal number: ");
-    scanf("%o", &octal);
-
-    printf("Decimal= %d\n\n",octal);
- 
-}
-
-void Octal_Binary(){ 
-
-int octal, reminder, binary = 0, i = 1;
-
-    printf("Enter a Octal number: ");
-    scanf("%O", &octal);
-
-    while(octal != 0){
-        reminder = octal % 2;
-        octal = octal /2;
-        binary = binary + (reminder * i);
-        i = i * 10;
-    }
-
-    printf("Binary= %d\n\n",binary);
-
-}
-
-void Octal_Hexadecimal(){ 
-
-    int octal;
-
-    printf("Enter a Octal number: ");
-    scanf("%O", &octal);
-
-    printf("Hexadecimal= %X\n\n",octal);
-
-}
-
-void Hexadecimal_Decimal(){ //10
-
-    int hexadecimal;
-
-    printf("Enter a Hexadecimal number: ");
-    scanf("%X", &hexadecimal);
-
-    printf("Decimal= %d\n\n",hexadecimal);
-
-}
-
-void Hexadecimal_Binary(){ 
-
-    int decimal, hexadecimal, reminder, binary = 0, i = 1;
-
-    printf("Enter a Hexadecimal number: ");
-    scanf("%X", &hexadecimal);
-
-
-    while(hexadecimal != 0){
-        reminder = hexadecimal % 2;
-        hexadecimal = hexadecimal /2;
-        binary = binary + (reminder * i);
-        i = i * 10;
-    }
-
-    printf("Binary=%d\n\n",binary);
-
-}
-
-
-
-void Hexadecimal_Octal(){ //12
-
-    int hexadecimal;
-
-    printf("Enter Hexadecimal number: ");
-    scanf("%X", &hexadecimal);
-
-    printf("Octal= %o\n\n",hexadecimal);
-
 }

@@ -1,42 +1,19 @@
-#include<stdio.h>
-int countDivisor(int n);
-int isPrime(int n);
-int main(){
-    printf("Enter a number : ");
+#include <stdio.h>
+
+int countDivisor(int n) {
+    if (n <= 0) return 0;
+    int count = 0;
+    for (int divisor = 1; divisor <= n / divisor; ++divisor)
+        if (n % divisor == 0) count += divisor == n / divisor ? 1 : 2;
+    return count;
+}
+
+int isPrime(int n) { return n > 1 && countDivisor(n) == 2; }
+
+int main(void) {
     int n;
-    scanf("%d",&n);
-
-  int TotalCont = countDivisor(n);
-
-  printf("%d has %d factor",n,TotalCont);
-
-
+    printf("Enter a positive integer: ");
+    if (scanf("%d", &n) != 1 || n <= 0) { fprintf(stderr, "Invalid input.\n"); return 1; }
+    printf("%d has %d factors and is %sprime.\n", n, countDivisor(n), isPrime(n) ? "" : "not ");
     return 0;
-}
-int isPrime(int n){
-    int i;
-    int flag = 0;
-    for(int i = 2; i<n/2;i++){
-        if(n%i==0){
-            return 0;
-        }
-    }
-    return 1;
-}
-int countDivisor(int n){
-   int counter = 0;
-    for(int i=1;i<=n;i++){
-        if(isPrime(n)){
-            counter = 2;
-            
-            return counter;
-
-           
-        }
-        if(n%i==0){
-            counter++;
-        }
-    }
-
-    return counter;
 }

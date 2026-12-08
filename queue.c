@@ -1,61 +1,27 @@
-#include<stdio.h>
-#include<stdbool.h>
-#define capacity 5
-int queue[capacity];
-int front=0,rear=-1,totalItem=0;
-bool isFull(){
-	if(totalItem==capacity){
-		return true;
-	}
-	return false;
+#include <stdio.h>
+
+#define CAPACITY 5
+static int items[CAPACITY], front, count;
+
+static int enqueue(int value) {
+    if (count == CAPACITY) return 0;
+    items[(front + count) % CAPACITY] = value; ++count; return 1;
 }
-bool isEmpty(){
-	if(totalItem==0){
-		return true;
-	}
-	return false;
+static int dequeue(int *value) {
+    if (count == 0) return 0;
+    *value = items[front]; front = (front + 1) % CAPACITY; --count; return 1;
 }
-void enqueue(int item){
-	if(isFull()){
-		printf("Sorry!The queue is  full.\n");
-		return;
-	}
-	rear=(rear+1)%capacity;
-	queue[rear]=item;
-	totalItem++;
+static void print_queue(void) {
+    printf("Queue: ");
+    for (int i = 0; i < count; ++i) printf("%d%s", items[(front + i) % CAPACITY], i + 1 == count ? "\n" : " ");
+    if (!count) puts("(empty)");
 }
-int dequeue(){
-	if(isEmpty){
-		printf("Sorry!the queue is empty\n");
-	}
-	int frontItem=queue[front];
-	queue[front]=-1;
-	front=(front+1)%capacity;
-	totalItem=totalItem-1;
-	return frontItem;
-}
-void printQueue(){
-	int i;
-	printf("Queue: ");
-	for(i=0;i<capacity;i++){
-		printf("%d ",queue[i]);
-	}
-	printf("\n");
-}
-int main(){
-	
-	printf("Implementing queue in C.\n");
-	enqueue(10);
-	enqueue(20);
-	enqueue(30);
-	enqueue(40);
-	printQueue();
-	enqueue(50);
-	printQueue();
-	enqueue(60);
-	printf("Dequeue: %d\n",dequeue());
-	printQueue();
-	enqueue(60);
-	printQueue();
-	return 0;
+
+int main(void) {
+    for (int value = 10; value <= 50; value += 10) if (!enqueue(value)) puts("Queue is full.");
+    print_queue();
+    int value;
+    if (dequeue(&value)) printf("Removed: %d\n", value); else puts("Queue is empty.");
+    enqueue(60); print_queue();
+    return 0;
 }

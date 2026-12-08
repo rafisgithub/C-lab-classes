@@ -1,14 +1,12 @@
-#include<stdio.h>
+#include <stdio.h>
 
-int main(){
-    char ch;
-    scanf("%c",&ch);
-    if(ch>='A' && ch<='Z'){
-        printf("Capital\n");
-    }else if(ch >= 'a' && ch <= 'z'){
-    	printf("Small\n");
-	}else{
-		printf("Invalid input\n");
-	}
-       
+int main(void) {
+    int value;
+    printf("Enter a character: ");
+    if (scanf(" %c", (char *)&value) != 1) return 1;
+    char ch = (char)value;
+    if (ch >= 'A' && ch <= 'Z') puts("Uppercase letter.");
+    else if (ch >= 'a' && ch <= 'z') puts("Lowercase letter.");
+    else puts("Not an English letter.");
+    return 0;
 }
